@@ -33,7 +33,7 @@ Other programs can always get a current, trustworthy reading from the API.
 - [ ] Run as a long-running service that survives reboots on a personal VPS
 - [ ] No hard-coded API keys; optional API authentication; listen on localhost by default
 
-The PRD also lists optional alerts on zone crossings (email, webhook or local notification). Whether they are in v1 is to be scoped during requirements.
+v1 also includes webhook alerts on zone changes, recalculating history, per-score explanations and an S&P 500 chart overlay. Detail and REQ-IDs are in `REQUIREMENTS.md`.
 
 ### Out of Scope
 
@@ -42,6 +42,7 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 - Native mobile apps — the web dashboard covers human viewing
 - Commercial redistribution under the "Fear & Greed" name — legal and branding risk
 - Exact replication of CNN's scores — CNN does not publish its scaling formula
+- Automated collection from CNN in v1 — terms could not be read; comparison uses CSV import
 
 ## Context
 
@@ -57,7 +58,7 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 | Safe haven demand | 20-day stock return minus bond return | Stocks outperform | Yahoo `^GSPC`, `TLT` |
 | Junk bond demand | High-yield vs. investment-grade spread | Spread is narrow | FRED OAS series, or `HYG`/`LQD` proxy |
 
-**Zones:** 0–24 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–75 Greed, 76–100 Extreme Greed. Boundary handling for decimal scores (for example 24.5) is not defined in the PRD.
+**Zones:** under 25 Extreme Fear, 25 to under 45 Fear, 45 to under 55 Neutral, 55 to under 75 Greed, 75 and over Extreme Greed (decided 2026-12-17; differs from the PRD at exactly 55 and 75).
 
 **Data availability, tested 2026-12-16:** Yahoo's chart endpoint returned ten years of daily data (the range requested) for `^GSPC`, `^VIX`, `TLT`, `HYG`, `LQD` and `AAPL`. It did not return `^NYHGH`, `^NYHL`, `^NYSI`, `C:NYSI`, `^NYAD`, `^CPC` or `^CPCE`.
 
@@ -87,6 +88,10 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 | Own documented scoring method, compared and tuned against CNN | Transparency with a reference point; exact match not possible | — Pending |
 | API for other programs is the priority over dashboard and score refinement | Stated core value | — Pending |
 | Compute highs/lows and McClellan from S&P 500 stocks | Free, fewer downloads and rate-limit problems; differs from CNN's NYSE-wide measure | — Pending |
+| Breadth and highs/lows update daily in v1 | Avoids heavy Yahoo request volume; departs from the PRD's 1–5 minutes | — Pending |
+| Zone edges at 25, 45, 55, 75 as lower bounds | No gaps for decimal scores | — Pending |
+| CNN reference values imported from CSV | Keeps the service from contacting CNN | — Pending |
+| Vertical MVP roadmap | Working service first, then slices | — Pending |
 | Backfill historical daily scores | Charts and comparisons work on day one | — Pending |
 | Store raw inputs as well as scores | Past inputs can be inspected and history recalculated; owner chose this knowing sources restrict storage | — Pending |
 | Use FRED spread data for junk bond demand | Closer to CNN's measure than an ETF proxy; only 3 years available and FRED restricts storing it | — Pending |
@@ -109,4 +114,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-16 after initialization*
+*Last updated: 2026-12-17 after requirements*
