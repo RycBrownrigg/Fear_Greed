@@ -52,7 +52,7 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 | Market momentum | S&P 500 vs. 125-day average | Above average | Yahoo `^GSPC` |
 | Stock price strength | New 52-week highs minus lows | More highs | Computed from S&P 500 stocks |
 | Stock price breadth | McClellan Volume Summation | Positive / rising | Computed from S&P 500 stocks |
-| Put and call options | 5-day average equity put/call ratio | Ratio is low | Open: CBOE to be checked |
+| Put and call options | 5-day average equity put/call ratio | Ratio is low | Cboe daily JSON files |
 | Market volatility | VIX vs. 50-day average | VIX below average | Yahoo `^VIX` |
 | Safe haven demand | 20-day stock return minus bond return | Stocks outperform | Yahoo `^GSPC`, `TLT` |
 | Junk bond demand | High-yield vs. investment-grade spread | Spread is narrow | FRED OAS series, or `HYG`/`LQD` proxy |
@@ -63,9 +63,11 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 
 **Validation so far:** the PRD's check (seven CNN component scores averaging 22.51 against a published 22.54) confirms the equal-weighted mean only. It does not test how raw data becomes each component score.
 
+**Source terms (from research, not a legal review):** Yahoo prohibits automated collection without permission; Cboe restricts storage and derived indexes; FRED prohibits storing or caching its content. The owner has seen this and chose to use these sources and store raw data for a personal project.
+
 **Open questions:**
 - Normalization: percentile rank or clipped z-score, and a 252 or 504 day window
-- A free put/call source with enough history for the backfill
+- Put/call: Cboe's undocumented daily JSON files have data from 2019-10-07; publication time not measured
 - How close to CNN is good enough (no numeric tolerance set)
 - Rate limits and terms of use of each source at the chosen refresh interval
 
@@ -86,6 +88,8 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 | API for other programs is the priority over dashboard and score refinement | Stated core value | — Pending |
 | Compute highs/lows and McClellan from S&P 500 stocks | Free, fewer downloads and rate-limit problems; differs from CNN's NYSE-wide measure | — Pending |
 | Backfill historical daily scores | Charts and comparisons work on day one | — Pending |
+| Store raw inputs as well as scores | Past inputs can be inspected and history recalculated; owner chose this knowing sources restrict storage | — Pending |
+| Use FRED spread data for junk bond demand | Closer to CNN's measure than an ETF proxy; only 3 years available and FRED restricts storing it | — Pending |
 
 ## Evolution
 
