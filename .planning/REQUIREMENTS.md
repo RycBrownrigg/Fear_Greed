@@ -91,7 +91,47 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 4 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| DATA-06 | Phase 3 | Pending |
+| SCOR-01 | Phase 4 | Pending |
+| SCOR-02 | Phase 1 | Pending |
+| SCOR-03 | Phase 1 | Pending |
+| SCOR-04 | Phase 2 | Pending |
+| SCOR-05 | Phase 4 | Pending |
+| SCOR-06 | Phase 2 | Pending |
+| HIST-01 | Phase 2 | Pending |
+| HIST-02 | Phase 2 | Pending |
+| OPER-01 | Phase 3 | Pending |
+| OPER-02 | Phase 3 | Pending |
+| OPER-03 | Phase 3 | Pending |
+| OPER-04 | Phase 3 | Pending |
+| OPER-05 | Phase 1 | Pending |
+| API-01 | Phase 1 | Pending |
+| API-02 | Phase 2 | Pending |
+| API-03 | Phase 4 | Pending |
+| API-04 | Phase 3 | Pending |
+| API-05 | Phase 1 | Pending |
+| API-06 | Phase 2 | Pending |
+| DASH-01 | Phase 5 | Pending |
+| DASH-02 | Phase 5 | Pending |
+| DASH-03 | Phase 5 | Pending |
+| DASH-04 | Phase 5 | Pending |
+| DASH-05 | Phase 5 | Pending |
+| DASH-06 | Phase 5 | Pending |
+| DASH-07 | Phase 5 | Pending |
+| COMP-01 | Phase 4 | Pending |
+| COMP-02 | Phase 4 | Pending |
+| ALRT-01 | Phase 3 | Pending |
+
+**Coverage:**
+- v1 requirements: 35 total
+- Mapped to phases: 35
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-17*
-*Last updated: 2026-12-17 after initial definition*
+*Last updated: 2026-12-17 after roadmap creation*
