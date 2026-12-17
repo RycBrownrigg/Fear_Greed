@@ -59,7 +59,7 @@ The PRD also lists optional alerts on zone crossings (email, webhook or local no
 
 **Zones:** 0–24 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–75 Greed, 76–100 Extreme Greed. Boundary handling for decimal scores (for example 24.5) is not defined in the PRD.
 
-**Data availability, tested 2026-12-16:** Yahoo's chart endpoint returned about two years of daily data for `^GSPC`, `^VIX`, `TLT`, `HYG`, `LQD` and `AAPL`. It did not return `^NYHGH`, `^NYHL`, `^NYSI`, `C:NYSI`, `^NYAD`, `^CPC` or `^CPCE`.
+**Data availability, tested 2026-12-16:** Yahoo's chart endpoint returned ten years of daily data (the range requested) for `^GSPC`, `^VIX`, `TLT`, `HYG`, `LQD` and `AAPL`. It did not return `^NYHGH`, `^NYHL`, `^NYSI`, `C:NYSI`, `^NYAD`, `^CPC` or `^CPCE`.
 
 **Validation so far:** the PRD's check (seven CNN component scores averaging 22.51 against a published 22.54) confirms the equal-weighted mean only. It does not test how raw data becomes each component score.
 
